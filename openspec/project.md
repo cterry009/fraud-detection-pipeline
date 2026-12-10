@@ -1,7 +1,7 @@
 # fraud-detection-pipeline
 
 - **Área:** `personal`
-- **Ruta local:** `C:\Users\cterr\Proyectos\personal\fraud-detection-pipeline`
+- **Ruta local:** `personal/fraud-detection-pipeline` (relativa a la carpeta de proyectos)
 - **Stack:** Python
 - **Instrucciones para agentes:** [`AGENTS.md`](../AGENTS.md) (enlazado también desde [`CLAUDE.md`](../CLAUDE.md))
 

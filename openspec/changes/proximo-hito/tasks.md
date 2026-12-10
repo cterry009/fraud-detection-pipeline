@@ -3,14 +3,16 @@
 **Hito:** Dejar el repo publicable y visible: documentación cerrada, resultados reproducibles y enlazado desde perfil de GitHub y CV
 **Avance estimado del proyecto:** 70 %
 
+> Figuras que genera realmente `run_pipeline.py` en `results/figuras/`: `pr_rf_smote.png`, `pr_rf_class_weight.png`, `pr_xgb_smote.png`, `pr_xgb_scale_pos_weight.png`, `confusion_best.png`, `threshold_analysis.png`. `results/metrics.json` tiene la forma `{"variants": {<4 variantes>: {precision, recall, f1, roc_auc, auc_pr}}, "best": str, "scale_pos_weight_used": float}`.
+
 ## Tareas
-- [ ] Cerrar el README.md: arreglar el enlace truncado de `results/figuras/` y añadir un índice de las figuras generadas (threshold_analysis.png, pr_curve.png, confusion_matrix.png) con una línea de descripción cada una
-      Criterio: `README.md` no tiene líneas truncadas ni enlaces rotos; verificar con `python -c "import re,os,sys; ..."` o revisando que cada ruta enlazada existe en `results/figuras/`
-- [ ] Añadir `scripts/verify_results.py` que ejecute `run_pipeline.py` en modo verificación y compruebe que `results/metrics.json` contiene las 4 variantes con las claves precision/recall/f1/roc_auc/auc_pr y que cada figura listada existe y pesa >0 bytes
-      Criterio: `venv\Scripts\python scripts/verify_results.py` imprime `OK` y sale con código 0; falla con código 1 si falta una clave o figura
-- [ ] Crear `AGENTS.md` en la raíz del repo (stack, comandos de ejecución, dónde viven datos/resultados, reglas de no commitear `data/creditcard.csv`) y enlazarlo desde `CLAUDE.md`
-      Criterio: Existen `AGENTS.md` y `CLAUDE.md`; `CLAUDE.md` contiene la referencia a `AGENTS.md` y `openspec/project.md` deja de apuntar a un archivo inexistente
-- [ ] Fijar el repositorio en el perfil de GitHub (pinned repositories) y comprobar que la descripción y los topics (`fraud-detection`, `machine-learning`, `xgboost`, `imbalanced-data`) están puestos
-      Criterio: La página principal del perfil muestra `fraud-detection-pipeline` entre los repos fijados y el repo tiene los topics indicados
-- [ ] Añadir al CV una entrada de proyecto 'Pipeline de detección de fraude' con 2 bullets (desbalance 0.17%, AUC-PR 0.838 con XGBoost + scale_pos_weight) y enlace al repo
-      Criterio: El archivo del CV (`.md`/`.pdf` versionado) contiene la URL del repo y los dos bullets; verificado con una búsqueda del texto en el archivo
+- [ ] Añadir `scripts/verify_results.py` que (opcionalmente con `--run`) ejecute `run_pipeline.py` y compruebe que `results/metrics.json` tiene en `variants` las 4 claves `RF_SMOTE`, `RF_class_weight`, `XGB_SMOTE`, `XGB_scale_pos_weight`, cada una con `precision/recall/f1/roc_auc/auc_pr` numéricas en [0, 1], que `best` es una de ellas y que las 6 figuras listadas arriba existen y pesan > 0 bytes. Sin dependencias nuevas (solo stdlib).
+      Criterio: tras `venv\Scripts\python run_pipeline.py`, `venv\Scripts\python scripts/verify_results.py` imprime `OK` y sale con código 0; si se renombra temporalmente una figura o se borra una clave del JSON, imprime qué falta y sale con código 1.
+- [ ] Añadir al README una sección `## Figuras` con un índice de las 6 figuras reales (enlace relativo a `results/figuras/<archivo>` + una línea de descripción cada una).
+      Criterio: `python -c "import re,os;t=open('README.md',encoding='utf-8').read();l=re.findall(r'\]\((results/figuras/[^)]+\.png)\)',t);assert len(l)>=6 and all(os.path.exists(p) for p in l);print('OK')"` imprime `OK` (tras correr el pipeline).
+- [ ] Crear `AGENTS.md` en la raíz del repo (stack, comandos de ejecución, dónde viven datos/resultados, regla de no commitear `data/creditcard.csv`) y `CLAUDE.md` que lo enlace.
+      Criterio: existen `AGENTS.md` y `CLAUDE.md`; `grep AGENTS.md CLAUDE.md` encuentra el enlace; `grep creditcard.csv AGENTS.md` encuentra la regla.
+- [ ] (Manual, Cristo) Fijar el repo en el perfil de GitHub y poner descripción y topics `fraud-detection`, `machine-learning`, `xgboost`, `imbalanced-data`.
+      Criterio: `gh repo view fraud-detection-pipeline --json repositoryTopics,description` muestra los 4 topics y una descripción no vacía.
+- [ ] (Manual, Cristo) Añadir al CV la entrada 'Pipeline de detección de fraude' con 2 bullets (desbalance 0.17 %, AUC-PR 0.838 con XGBoost + scale_pos_weight) y enlace al repo.
+      Criterio: una búsqueda de `fraud-detection-pipeline` y `0.838` en el archivo versionado del CV encuentra ambas cadenas.
