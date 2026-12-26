@@ -1,4 +1,4 @@
-# Próximo hito (aprobado por Cristo 2026-12-10)
+# Próximo hito
 
 **Hito:** Dejar el repo publicable y visible: documentación cerrada, resultados reproducibles y enlazado desde perfil de GitHub y CV
 **Avance estimado del proyecto:** 70 %
@@ -12,7 +12,7 @@
       Criterio: `python -c "import re,os;t=open('README.md',encoding='utf-8').read();l=re.findall(r'\]\((results/figuras/[^)]+\.png)\)',t);assert len(l)>=6 and all(os.path.exists(p) for p in l);print('OK')"` imprime `OK` (tras correr el pipeline).
 - [ ] Crear `AGENTS.md` en la raíz del repo (stack, comandos de ejecución, dónde viven datos/resultados, regla de no commitear `data/creditcard.csv`) y `CLAUDE.md` que lo enlace.
       Criterio: existen `AGENTS.md` y `CLAUDE.md`; `grep AGENTS.md CLAUDE.md` encuentra el enlace; `grep creditcard.csv AGENTS.md` encuentra la regla.
-- [ ] (Manual, Cristo) Fijar el repo en el perfil de GitHub y poner descripción y topics `fraud-detection`, `machine-learning`, `xgboost`, `imbalanced-data`.
+- [ ] (manual) Fijar el repo en el perfil de GitHub y poner descripción y topics `fraud-detection`, `machine-learning`, `xgboost`, `imbalanced-data`.
       Criterio: `gh repo view fraud-detection-pipeline --json repositoryTopics,description` muestra los 4 topics y una descripción no vacía.
-- [ ] (Manual, Cristo) Añadir al CV la entrada 'Pipeline de detección de fraude' con 2 bullets (desbalance 0.17 %, AUC-PR 0.838 con XGBoost + scale_pos_weight) y enlace al repo.
+- [ ] (manual) Añadir al CV la entrada 'Pipeline de detección de fraude' con 2 bullets (desbalance 0.17 %, AUC-PR 0.838 con XGBoost + scale_pos_weight) y enlace al repo.
       Criterio: una búsqueda de `fraud-detection-pipeline` y `0.838` en el archivo versionado del CV encuentra ambas cadenas.
