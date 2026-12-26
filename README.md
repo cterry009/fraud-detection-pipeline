@@ -70,3 +70,20 @@ Hallazgos:
 
 Figuras completas en [`results/figuras/`](results/figuras/), métricas en
 [`results/metrics.json`](results/metrics.json).
+
+## Figuras
+
+Índice de las figuras que genera `run_pipeline.py` en `results/figuras/`:
+
+- [pr_rf_smote](results/figuras/pr_rf_smote.png)
+  Curva precision-recall de RandomForest con SMOTE.
+- [pr_rf_class_weight](results/figuras/pr_rf_class_weight.png)
+  Curva precision-recall de RandomForest con `class_weight`.
+- [pr_xgb_smote](results/figuras/pr_xgb_smote.png)
+  Curva precision-recall de XGBoost con SMOTE.
+- [pr_xgb_scale_pos_weight](results/figuras/pr_xgb_scale_pos_weight.png)
+  Curva precision-recall de XGBoost con `scale_pos_weight`.
+- [confusion_best](results/figuras/confusion_best.png)
+  Matriz de confusión del modelo ganador con umbral 0.5.
+- [threshold_analysis](results/figuras/threshold_analysis.png)
+  Trade-off precision/recall en función del umbral para el modelo ganador.
